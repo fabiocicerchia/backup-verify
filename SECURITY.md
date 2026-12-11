@@ -1,20 +1,22 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
 | Version  | Supported |
 | -------- | --------- |
 | latest   | ✅        |
 | < latest | ❌        |
 
-## Reporting a Vulnerability
+Only the latest release of `fabiocicerchia-backup-verify` receives security fixes.
+
+## Reporting a vulnerability
 
 **Do not open a public issue for security problems.**
 
-Report privately via [GitHub Security Advisories](https://github.com/fabiocicerchia/backup-verify/security/advisories/new)
-(the repository's **Security** tab → **Report a vulnerability**). If you cannot
-use GitHub, email **<info@fabiocicerchia.it>** instead.
+Report privately through
+[GitHub Security Advisories](https://github.com/fabiocicerchia/backup-verify/security/advisories/new)
+(preferred), or email **<info@fabiocicerchia.it>**.
 
-Please include a description, reproduction steps, and impact. You will get an
-acknowledgement within a few days, and a fix or mitigation plan as soon as
-practical after triage.
+Please include a description, reproduction steps, and impact. We aim to
+acknowledge within 48 hours and to ship a fix or mitigation as soon as
+practical, keeping you updated along the way.
