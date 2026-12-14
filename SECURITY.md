@@ -7,7 +7,7 @@
 | latest   | ✅        |
 | < latest | ❌        |
 
-Only the latest release of `fabiocicerchia-backup-verify` receives security fixes.
+Only the latest release of `backup-verify` receives security fixes.
 
 ## Reporting a vulnerability
 
