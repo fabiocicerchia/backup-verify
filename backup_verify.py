@@ -83,7 +83,8 @@ def _docker_quietly(args: list[str]) -> None:
     binary = shutil.which("docker")
     if binary is None:
         return
-    subprocess.run([binary, *args], capture_output=True, check=False)  # noqa: S603  # nosec B603 — resolved binary, fixed argv
+    # Resolved binary, fixed argv.
+    subprocess.run([binary, *args], capture_output=True, check=False)  # noqa: S603  # nosec B603
 
 
 def _ping_heartbeat(url: str) -> None:
@@ -93,7 +94,8 @@ def _ping_heartbeat(url: str) -> None:
         logger.warning("notify.heartbeat_url is not an http(s) URL, skipping")
         return
     try:
-        with urllib.request.urlopen(url, timeout=HEARTBEAT_TIMEOUT_SECONDS):  # noqa: S310  # nosec B310 — scheme checked above
+        # Scheme checked above.
+        with urllib.request.urlopen(url, timeout=HEARTBEAT_TIMEOUT_SECONDS):  # noqa: S310  # nosec B310
             pass
     except OSError as err:
         logger.warning("heartbeat ping failed: %s", err)
@@ -405,7 +407,8 @@ def run_plan(plan: Plan, keep: bool = False, workdir: str | None = None) -> tupl
             # only needs to talk to itself over docker exec, and this keeps concurrent
             # runs from ever sharing a network namespace.
             docker(["network", "create", "--internal", network])
-            print(f"backup-verify: starting scratch container ({restore['image']})")  # noqa: T201 — run progress, on stdout
+            # Run progress, on stdout.
+            print(f"backup-verify: starting scratch container ({restore['image']})")  # noqa: T201
             docker(build_run_args(name, workdir, restore, network))
             try:
                 results = restore_and_check(plan, restore, docker_runner(name))
